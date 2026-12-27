@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; frame-src blob:; manifest-src 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collected</title>
+<meta name="description" content="A private record of the art you own. It stays on your own device.">
+<meta name="theme-color" content="#F5F5F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Collected">
+<link rel="icon" href="collected-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="collected.css">
+<link rel="stylesheet" href="collected-install.css">
+</head>
+<body>
+<header class="top">
+  <button type="button" class="home" id="home" aria-label="Collected, to the collection"><img class="logo" src="collected-logo.svg" alt="Collected"></button>
+  <div class="top-buttons">
+    <div class="lang-sw" id="langsw" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">ENG</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ESP</button></div>
+    <button type="button" class="round" id="helpbtn" aria-label="Help">?</button>
+  </div>
+</header>
+<div id="cinstall" hidden></div>
+<main id="app"></main>
+<div id="sheet-wrap" hidden></div>
+<input type="file" id="photofile" accept="image/*" multiple hidden>
+<input type="file" id="paperfile" accept="image/*,application/pdf" hidden>
+<input type="file" id="backupfile" hidden>
+<script src="squared.js"></script>
+<script src="collected-store.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script src="collected-paper.js"></script>
+<script src="collected-pictures.js"></script>
+<script src="collected-backup.js"></script>
+<script src="collected-help.js"></script>
+<script src="collected-help-es.js"></script>
+<script src="collected-es.js"></script>
+<script src="collected-app.js"></script>
+<script src="collected-install.js"></script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+/* On View · Unfunded. The same calm, Apple-like look as Squared (this file starts as a copy of squared.css), plus On View's own parts at the end. The main button of a screen is black, the rest are grey; burgundy lives only in the logo. */
+:root{--ink:#0B0B0F;--accent:#E8402F;--go:#0B0B0F;--bad:#E8402F;--badtext:#C2331F;--grey:#E8E8ED;--line:#D2D2D7;--soft:#515154;--mute:#86868B;--bg:#F5F5F7;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:104px}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.35 var(--font);-webkit-font-smoothing:antialiased;padding:0 0 env(safe-area-inset-bottom);min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,a,summary,label,input,select{touch-action:manipulation}   /* quick taps on a button count as taps; an iPhone does not zoom the page on them */
+input,select{font:400 17px/1.25 var(--font);color:var(--ink)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid #0B0B0F;outline-offset:3px}
+
+/* The header is placed like Paid's: the phone keeps the app below its clock by itself. This file never adds room for the clock, and the page never asks to be drawn under it. */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);max-width:1160px;margin:0 auto;padding:18px 40px 12px;display:flex;align-items:center;justify-content:space-between}
+.logo{height:35px;display:block}
+.home{position:relative;display:block;border-radius:4px}   /* the logo is a button: it goes to the first screen */
+.home::after{content:"";position:absolute;inset:-7px 0}   /* room for a finger, without moving the logo */
+.top-buttons{display:flex;align-items:center;gap:12px}
+/* the same language switch as in the header of unfunded.ai */
+.lang-sw{display:flex;padding:3px;border-radius:999px;background:#E6E6EA;line-height:1}
+.lang-sw button{position:relative;padding:8px 12px;border-radius:999px;font:700 13px/1 var(--font);letter-spacing:.04em;color:#6E6E73}
+.lang-sw button::after{content:"";position:absolute;inset:-8px 0}
+.lang-sw button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media (hover:hover){.lang-sw button[aria-pressed="false"]:hover{color:var(--ink)}}
+.round{width:44px;height:44px;border-radius:50%;background:var(--grey);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;color:var(--ink)}
+#app{max-width:1160px;margin:0 auto;padding:10px 40px 96px}
+
+.big{font:700 40px/1.08 var(--font);letter-spacing:-.028em;text-wrap:balance}
+.sub{font-size:19px;line-height:1.45;color:var(--soft);margin-top:14px;max-width:560px;text-wrap:pretty}
+.tip{font-size:17px;line-height:1.45;color:var(--soft);margin-top:14px;max-width:560px;text-wrap:pretty}
+.tip b{font-weight:600;color:var(--ink)}
+.small{font-size:15px;line-height:1.45;color:var(--soft);text-wrap:pretty}
+.label{font:500 15px/1.3 var(--font);color:var(--soft)}
+.card{background:white;border-radius:20px;padding:22px}
+
+.btn{width:100%;min-height:50px;border-radius:25px;font:600 17px/1.2 var(--font);background:var(--grey);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 20px;text-align:center}
+.btn.go{background:var(--go);color:#fff}
+.btn svg.ok{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}   /* Saved, with a check, on the button that saved */
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:default}
+.chip{min-height:44px;border-radius:22px;background:var(--grey);font:500 15px/1.1 var(--font);padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.chip:disabled{opacity:.4;cursor:default}
+/* a word in a sentence that is a button: Undo, and Swap on a computer */
+.textbtn{font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:11px 0;margin:-11px 0;border-radius:8px}
+@media (hover:hover){.textbtn:hover{opacity:.65}}
+.msg .textbtn{margin:-11px 0}
+@media (hover:hover){.btn:hover:not(:disabled):not([aria-disabled="true"]),.chip:hover:not(:disabled),.round:hover{background:#DCDCE1}.btn.go:hover:not(:disabled):not([aria-disabled="true"]){background:#2E2E35}}
+.btn:active:not(:disabled):not([aria-disabled="true"]),.chip:active:not(:disabled),.round:active{background:#D1D1D6}.btn.go:active:not(:disabled):not([aria-disabled="true"]){background:#2E2E35}   /* a tap shows at once */
+
+/* ---------- start ---------- */
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding-top:44px}
+.start-act{display:grid;gap:14px;margin-top:34px;max-width:340px}
+.drop{background:white;border-radius:28px;padding:28px;display:grid;gap:18px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.pair figure{display:grid;gap:10px;justify-items:center}
+.pair .ph{width:100%;aspect-ratio:1/1;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pair img{display:block;max-width:80%;max-height:80%;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.pair figcaption{font:500 15px/1.2 var(--font);color:var(--soft)}
+.over .drop{box-shadow:0 0 0 3px var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:64px;border-top:1px solid var(--line);padding-top:28px}
+.steps b{display:block;font:600 17px/1.3 var(--font);letter-spacing:-.01em}
+.steps span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:var(--soft)}
+
+/* ---------- working ---------- */
+.work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;align-items:start;padding-top:10px}
+.stage-col{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.stage-panel{background:var(--grey);border-radius:28px;padding:24px;display:flex;align-items:center;justify-content:center;min-height:320px}
+.stage{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;line-height:0}
+.stage canvas.photo{display:block;border-radius:4px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.dot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+.dot::after{content:"";width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 0 0 2px var(--ink),0 2px 8px rgba(0,0,0,.35)}
+.dot.on::after,.dot:focus-visible::after{box-shadow:0 0 0 3px var(--accent),0 2px 8px rgba(0,0,0,.35)}
+.dot:focus-visible{outline:none}
+.dot.on{cursor:grabbing}
+.loupe{position:absolute;width:132px;height:132px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px white,0 8px 24px rgba(0,0,0,.35);pointer-events:none;z-index:3;background:#000}
+.loupe canvas{display:block;width:132px;height:132px}
+.hint{font-size:16px;line-height:1.45;color:var(--soft);text-wrap:pretty}
+.hint.warn{color:var(--ink)}
+.tone{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tone .chip{padding:0 16px;flex:0 0 auto}
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover:not(:disabled){background:white;font-weight:600;box-shadow:inset 0 0 0 1px var(--ink)}   /* a button that is on: white, with a fine black line round it, one pixel */
+/* True color is a switch: the knob on the right and the track black when it is on. Turn shows a small arrow going round */
+.switch{flex:none;position:relative;width:38px;height:22px;border-radius:11px;background:#B2B2BA}
+.switch::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+[aria-checked="true"]>.switch{background:var(--ink)}
+[aria-checked="true"]>.switch::after{transform:translateX(16px)}
+.round-arrow{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tone .light{flex:1 1 170px;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px}
+.sun{flex:0 0 auto;width:22px;height:22px;fill:var(--ink);stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.sun.dim{opacity:.55}
+.tone input[type=range]{flex:1 1 auto;min-width:0;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.tone input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+.tone input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+.tone input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:white;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.25)}
+.tone input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:white;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.25)}
+.tone input[type=range]:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+.tone input[type=range]:disabled{opacity:.4;cursor:default}
+/* the line under the switch: always there, so nothing moves when the switch goes on or off */
+.tone-msg{flex:1 0 100%;font-size:15px;line-height:1.45;min-height:22px;color:var(--soft);text-wrap:pretty}
+.tone-msg button{font:inherit;color:inherit;text-align:left;padding:0;display:block}
+.tone-msg br{display:none}
+.tone-msg u{white-space:nowrap;font-weight:600;color:var(--ink);text-underline-offset:3px}
+.stage.picking{cursor:crosshair}
+.stage.picking .dot{pointer-events:none;opacity:.35;cursor:inherit}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tools .chip{padding:0 8px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:thin}
+.thumb{flex:none;position:relative;width:64px;height:64px;border-radius:12px;background:white;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb[aria-current="true"]::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink)}   /* two pixels: one was too faint on a phone */
+.thumb .flag{position:absolute;right:5px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px white}
+.thumb.add{background:var(--grey);font:400 28px/1 var(--font);color:var(--ink)}
+.thumb.wait{background:var(--grey)}
+.strip-note{font-size:15px;color:var(--soft)}
+.strip-note:empty{display:none}
+
+.side{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;position:sticky;top:84px}
+.result{background:white;border-radius:20px;padding:14px 18px 16px;display:grid;gap:10px}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dims{text-align:center}
+.result-box{background:var(--bg);border-radius:12px;height:clamp(140px,17vh,290px);display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+.result-box canvas{display:block;max-width:100%;max-height:100%;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.fields{display:grid;gap:10px}
+.size{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.size label{display:grid;gap:7px;min-width:0}
+.size label>span{font:500 14px/1.3 var(--font);color:var(--soft)}
+.field{height:48px;width:100%;border:0;border-radius:12px;background:white;padding:0 14px;outline:none;-webkit-appearance:none;appearance:none}
+.field:focus{box-shadow:0 0 0 2px #0B0B0F8C}
+.field[aria-invalid="true"]{box-shadow:0 0 0 2px var(--bad)}
+select.field{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2386868B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:36px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--grey);border-radius:12px;padding:3px;gap:2px}
+.seg button{min-height:44px;border-radius:9px;font:500 15px/1.1 var(--font);color:var(--soft)}
+.seg button[aria-pressed="true"]{background:white;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.save{display:grid;gap:10px}
+.save .btn{min-height:44px;border-radius:22px;font-size:15px}   /* the same height as every other button on the working screen */
+.save.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.msg{font-size:15px;line-height:1.45;color:var(--soft);min-height:22px;text-wrap:pretty}
+.msg.warn{color:var(--ink)}
+.msg.bad{color:var(--badtext)}
+/* while a picture is being made, nothing under it can be changed */
+.busy .tools .chip,.busy .tone .chip,.busy .tone-msg button,.busy .tone input,.busy [data-act="turn"],.busy .thumb,.busy .seg button{opacity:.45;pointer-events:none}
+.busy .dot{pointer-events:none}
+.swap{margin-top:8px}
+/* on a computer the size message keeps room for three lines, so Save does not jump */
+@media (min-width:981px){#sizemsg{min-height:66px}}
+.fields{scroll-margin-top:-10px}
+
+/* ---------- the Help sheet ---------- */
+#sheet-wrap{position:fixed;inset:0;background:#0B0B0F59;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:600px;height:88vh;height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:0 20px calc(28px + env(safe-area-inset-bottom))}   /* one height, so it does not jump while someone searches */
+.sheet-top{position:sticky;top:0;z-index:2;background:var(--bg);padding:20px 0 14px;display:grid;gap:14px}
+.find{position:relative}
+.find input{width:100%;height:44px;border:0;border-radius:12px;background:var(--grey);padding:0 44px 0 40px;outline:none;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:#6E6E73}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus{box-shadow:inset 0 0 0 1px var(--ink)}
+.find svg{fill:none;stroke:#6E6E73;stroke-width:1.8;stroke-linecap:round}
+.find>svg{position:absolute;left:12px;top:12px;width:20px;height:20px;pointer-events:none}
+.find-x{position:absolute;right:0;top:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.find-x svg{width:20px;height:20px}
+.sheet h3{font:600 15px/1.3 var(--font);color:var(--soft);margin:14px 0 10px}
+.sheet section:first-child h3{margin-top:4px}
+.sheet section+section h3{margin-top:28px}
+.none{font-size:16px;line-height:1.5;color:var(--soft);padding:10px 0 6px}
+.help-foot{display:flex;justify-content:space-between;gap:16px;margin-top:24px;font-size:15px}
+.help-foot .textbtn{margin:0}
+.credit{font-size:14px;line-height:1.45;color:#6E6E73}
+.credit a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;padding:13px 4px;margin:0 -4px}
+.sheet .credit{margin:0 0 20px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet-head h2{font:700 24px/1.2 var(--font);letter-spacing:-.02em}
+.qa{background:white;border-radius:16px;padding:0 18px}
+.qa details+details{border-top:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:16px 26px 16px 0;font:600 17px/1.3 var(--font);position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}
+.qa details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.ans{padding:0 0 16px;display:grid;gap:10px;font-size:16px;line-height:1.5;color:var(--soft)}
+.ans ol{padding-left:22px;display:grid;gap:6px}
+@media (min-width:700px){#sheet-wrap{align-items:center}.sheet{border-radius:22px;height:min(760px,86vh)}}
+
+/* ---------- tablet and phone: one column, designed for the phone ---------- */
+@media (max-width:980px){
+ .top{padding:18px 24px 14px}   /* the same place as Paid */
+ #app{padding:6px 24px 80px}
+ .start{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:20px}
+ .work{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:8px}
+ .side{position:static}
+ .steps{margin-top:44px}
+ .result-box{height:240px}
+ /* one column: the color buttons sit under the finished picture, True color and Turn side by side and equally wide */
+ .result .tone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:440px;margin:4px auto 0}
+ .result .tone .chip{width:100%;padding:0 10px}
+ .result .tone .light,.result .tone .tone-msg{grid-column:1/-1}
+ .result .tone .light{padding:0 2px}
+ .tone-msg,.tone-msg button{min-height:44px}
+ .tone-msg br{display:inline}
+ /* Save sits in the same card, right under the picture and its buttons, in the same two columns. Nothing is fixed to the bottom of the screen */
+ .result .savef{width:100%;max-width:440px;margin:4px auto 0;gap:8px}
+ .result .save .btn{padding:0 4px}
+ .result .save .btn:not(.go){font-weight:500}
+ .result .save .btn:only-child{grid-column:1/-1;justify-self:center;width:auto;min-width:calc(50% - 5px);padding:0 18px}   /* one button: as wide as the others in the card, in the middle */
+ .result .savef .msg{font-size:13px;line-height:1.35;text-align:center;text-wrap:balance;min-height:18px}
+}
+/* one column, while a size is typed: room below, so the size boxes can come up right under the header */
+@media (max-width:980px){
+ #app.typing:has(.work){padding-bottom:78vh}
+}
+@media (max-width:600px){
+ .top{padding-left:20px;padding-right:20px}
+ #app{padding:4px 20px 72px}
+ .big{font-size:32px}
+ .sub{font-size:17px}
+ .tip{font-size:16px;margin-top:12px}
+ .start-act{max-width:none;margin-top:26px}
+ .drop{padding:18px;border-radius:24px}
+ .steps{display:none}   /* on a phone the first screen ends with the two pictures */
+ .stage-panel{padding:12px;border-radius:22px;min-height:240px}
+ .result-box{height:220px}
+ .hint{min-height:46px}
+}
+/* a short window on a computer: everything a little tighter, so Save stays in view */
+@media (min-width:981px) and (max-height:780px){.work{padding-top:4px}.side{gap:12px}.result-box{height:110px}}
+@media (prefers-reduced-motion:no-preference){.btn,.chip,.round,.switch{transition:background .15s}.switch::after{transition:transform .15s}}
+/* narrow phones: logo, language and Help still fit on one line */
+@media (max-width:389px){.logo{height:30px}.result .tone .chip{padding:0 6px;gap:7px}.switch{width:34px;height:20px}.switch::after{width:16px;height:16px}[aria-checked="true"]>.switch::after{transform:translateX(14px)}.top-buttons{gap:8px}.lang-sw button{padding:8px 10px;font-size:12px}}
+
+/* ======================= On View's own parts ======================= */
+.logo{height:30px}   /* ON VIEW is all capitals and wider than Squared's logo */
+
+/* first screen: one room with a painting in it, true to size */
+.hero{background:white;border-radius:28px;padding:22px;display:grid;gap:14px}
+.hero img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.hero figcaption{font:500 15px/1.3 var(--font);color:var(--soft);text-align:center}
+
+/* the size screen: the painting on a grey panel, the size beside it */
+.paint-panel{background:var(--grey);border-radius:28px;padding:40px;display:flex;align-items:center;justify-content:center;min-height:420px}
+.paint-panel img{display:block;max-width:100%;max-height:340px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.size-card{background:white;border-radius:20px;padding:20px 20px 22px;display:grid;gap:16px}
+.size-card h2{font:600 19px/1.3 var(--font);letter-spacing:-.01em}
+.size label{align-content:start}
+.size .field{background-color:var(--bg)}   /* the colour only: a select keeps its arrow */
+.thick{display:grid;gap:8px}
+.thick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.thick-row .chip{width:100%;padding:0 6px}
+.unit-box{position:relative;display:block}
+.unit-box i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mute);pointer-events:none}
+.unit-box .field{padding-right:40px}
+.size-card .seg{background:var(--grey)}
+
+/* on a computer the room stays in view while the rooms are scrolled */
+@media (min-width:981px){.stage-col{position:sticky;top:84px}.side{position:static}}
+
+/* the room with the painting in it */
+.room-pic{position:relative;border-radius:20px;overflow:hidden;background:var(--grey);line-height:0}
+.room-pic img{display:block;width:100%;height:auto}
+.savebar{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.savebar .btn{width:auto;min-width:240px;min-height:50px}
+.savebar .small{flex:1 1 200px}
+
+/* your painting, small, with its size */
+.mine{background:white;border-radius:20px;padding:16px 18px 18px;display:grid;gap:14px}
+.mine-row{display:flex;align-items:center;gap:16px;min-width:0}
+.mine-row img{flex:none;height:54px;width:auto;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.mine-row span{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
+.mine-row b{display:block;font:600 17px/1.3 var(--font);margin-top:2px}
+.mine .tools .chip{width:100%}
+
+/* the rooms, each already showing the painting */
+.rooms{display:grid;gap:10px}
+.rooms-head{display:grid;gap:4px;margin-bottom:4px}
+.rooms-head h2{font:600 19px/1.3 var(--font);letter-spacing:-.01em}
+.rooms h3{font:500 15px/1.3 var(--font);color:var(--soft);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.rm{display:grid;gap:7px;text-align:left;min-width:0;align-content:start}   /* every name sits right under its picture, also next to a two-line one */
+.rm img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.rm span{font:500 14px/1.25 var(--font);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm[aria-current="true"] img{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}   /* the chosen room: a fine black ring, two pixels from the picture */
+.rm[aria-current="true"] span{color:var(--ink);font-weight:600}
+
+@media (max-width:980px){
+ .paint-panel{min-height:300px;padding:28px}
+ .paint-panel img{max-height:240px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px){
+ .logo{height:24px}
+ .hero{padding:16px;border-radius:24px}
+ .paint-panel{min-height:0;padding:28px 20px;border-radius:22px}
+ .paint-panel img{max-height:180px}
+ .room-pic{border-radius:16px}
+ .savebar{display:grid;gap:10px}
+ .savebar .btn{width:100%;min-width:0}
+ .savebar .small{text-align:center}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:389px){.logo{height:22px}}
+
+/* ======================= the working app (added to the approved screens) ======================= */
+.paint-panel canvas{display:block;max-width:100%;max-height:340px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.mine-row img{border-radius:0}
+
+/* the room, big: the picture, a fine line when the painting is centred, the painting to drag and its four corners */
+.room-pic canvas{display:block;width:100%;height:auto}
+.room-pic .guide{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.room-pic .grab{position:absolute;display:block;padding:0;border-radius:2px;cursor:grab;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none}   /* a finger moves the painting; two fingers still zoom the page */
+.room-pic .grab.on{cursor:grabbing}
+.room-pic .grab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.room-pic .dot.corner{width:32px;height:32px;margin:-16px 0 0 -16px;cursor:nwse-resize}
+.room-pic .dot.corner[data-c="1"],.room-pic .dot.corner[data-c="3"]{cursor:nesw-resize}
+.room-pic .dot.corner::after{width:10px;height:10px;box-shadow:0 0 0 1.5px var(--ink),0 1px 4px rgba(0,0,0,.3)}
+.room-pic .dot.corner.on::after,.room-pic .dot.corner:focus-visible::after{box-shadow:0 0 0 3px var(--accent),0 2px 6px rgba(0,0,0,.35)}
+.room-pic.wait canvas{filter:none}
+.savebar .msg{flex:1 0 100%}
+.own-line{font-size:15px;line-height:1.45;color:var(--soft)}
+
+/* the rooms: each drawn small with the painting in it; your own wall comes first */
+.rm canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--grey)}
+.rm .ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--grey);font:400 28px/1 var(--font);color:var(--ink)}
+.rm[aria-current="true"] canvas,.rm[aria-current="true"] .ph{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.rm .too{font:500 13px/1.2 var(--font);color:var(--soft);margin-top:-4px}
+
+/* your own wall: the photo with two dots to measure it */
+.measure .stage-panel{min-height:0}
+.measure .stage canvas.photo{border-radius:4px}
+.len{display:grid;gap:7px}
+.len>span{font:500 14px/1.3 var(--font);color:var(--soft)}
+.size-card .tools .chip{width:100%}
+#sizemsg:empty{display:none}   /* nothing to say: no empty space above Pick a room */
+#sizemsg .swap{margin-top:8px}
+.size-card .field{background-color:var(--bg)}   /* every box in a white card is grey, the length box too */
+.rm span{white-space:normal;text-wrap:balance}  /* a long room name goes onto a second line, never cut off */
+.hero img{height:auto}   /* the picture keeps its 4 by 3 shape: its width and height in the page are only there so nothing jumps while it loads */
+#wallmsg:empty{display:none}
+/* the corner dots: there when wanted (the mouse over the room, the painting tapped or reached with the keyboard), never in the way otherwise */
+.room-pic .dot.corner{visibility:hidden}
+.room-pic.sel .dot.corner,.room-pic .dot.corner.on,.room-pic .dot.corner:focus-visible,.room-pic:has(.grab:focus-visible) .dot.corner,.room-pic:has(.dot.corner:focus-visible) .dot.corner{visibility:visible}
+@media (hover:hover){.room-pic:hover .dot.corner{visibility:visible}}
+@media (pointer:coarse){.room-pic .dot.corner{width:44px;height:44px;margin:-22px 0 0 -22px}}   /* a finger needs 44 px */
+.home::after{inset:-10px 0}   /* the smaller On View logo still gets a finger's 44 px */
+.msg .textbtn,.small .textbtn{position:relative}
+.msg .textbtn::after,.small .textbtn::after{content:"";position:absolute;inset:0 -6px}   /* a short word like Undo is still easy to tap */
+.room-pic .grab[hidden]{display:none}
+/* round 2 */
+.savebar.hold{visibility:hidden}   /* until the room is known */
+@media (min-width:601px){#savebar .small{text-align:left}}   /* beside the button on a computer; centered under it on a phone, like Squared */
+.textbtn,.msg .textbtn{padding:12px 0;margin:-12px 0}
+.help-foot .textbtn{padding:12px 0;margin:0}
+@media (max-width:389px){.home::after{inset:-11px 0}}
+.rm{position:relative}
+.rm.toobig canvas{opacity:.55}
+.rm .too{position:absolute;left:6px;top:6px;max-width:calc(100% - 12px);margin:0;padding:4px 8px;border-radius:11px;background:rgba(255,255,255,.94);color:var(--ink);font:600 12px/1.2 var(--font);white-space:normal;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+@media (max-width:600px){.rm .too{left:4px;top:4px;max-width:calc(100% - 8px);padding:4px 6px;font-size:11px}}   /* the narrow cards of a phone */
+/* on a touch screen the 44 px a finger needs sit outside the corner, so the painting itself stays free to drag */
+@media (pointer:coarse){
+ .room-pic .dot.corner[data-c="0"]{margin:-32px 0 0 -32px}.room-pic .dot.corner[data-c="0"]::after{transform:translate(10px,10px)}
+ .room-pic .dot.corner[data-c="1"]{margin:-32px 0 0 -12px}.room-pic .dot.corner[data-c="1"]::after{transform:translate(-10px,10px)}
+ .room-pic .dot.corner[data-c="2"]{margin:-12px 0 0 -12px}.room-pic .dot.corner[data-c="2"]::after{transform:translate(-10px,-10px)}
+ .room-pic .dot.corner[data-c="3"]{margin:-12px 0 0 -32px}.room-pic .dot.corner[data-c="3"]::after{transform:translate(10px,-10px)}
+}
+/* the grid's headings, and the shapes a room comes in */
+.rm-head{grid-column:1/-1;margin:18px 0 0;font:600 15px/1.3 var(--font);color:var(--ink)}
+.rm-head:first-child{margin-top:4px}
+.shape-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;width:max-content;max-width:100%;margin:14px 0 0}   /* buttons side by side, all the same size */
+.shape-row .chip{min-width:96px}
+.shape-row .sh{display:inline-block;border:1.5px solid currentColor;border-radius:2px;flex:0 0 auto}
+@media (max-width:600px){.shape-row{width:100%}.shape-row .chip{min-width:0;padding:0 6px}}   /* on a phone the shapes share one row */
+/* the rooms: a box of small pictures that scrolls up and down, so the page never gets long */
+.rooms,.shelves,.shelf{grid-template-columns:minmax(0,1fr);min-width:0}
+.shelves{display:grid;gap:22px}
+.shelf{display:grid;gap:10px}
+.shelf-head{display:flex;align-items:center}
+.shelf-head .rm-head{margin:0}
+.shelf-box{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;align-items:start;align-content:start;margin:-6px;padding:6px}   /* the 6 px keep the chosen room's ring and the keyboard outline from being cut */
+.shelf-box.more{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:6px}
+@media (hover:hover) and (pointer:fine){.shelf-box.more{scrollbar-width:thin;scrollbar-color:#C4C4C9 transparent}}
+@media (min-width:601px) and (max-width:980px){.shelf-box{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* the two rows under the room, each with a short grey line that says what it is for: the size (every room) and the shape of the picture (some rooms) */
+.ctl{display:grid;gap:8px;justify-items:start}
+.ctl[hidden]{display:none}
+.ctl.hold{visibility:hidden}
+.ctl-label{font:500 15px/1.3 var(--font);color:var(--soft)}
+.ctl .shape-row{margin:0}
+.size-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;width:max-content;max-width:100%}
+.size-row .chip{min-width:132px}
+.size-row .pm{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media (max-width:600px){.ctl{justify-items:stretch}.size-row{width:100%}.size-row .chip{min-width:0;padding:0 8px;gap:7px}}
+@media (max-width:389px){.size-row .chip{padding:0 6px;gap:6px;font-size:14px}}
+/* the rooms, blind testers round 1: your own wall as a card of its own, the kinds of room in plain words, the chosen kind */
+.rooms{gap:14px}
+#shelf{min-width:0}
+.rm.own-card{display:flex;align-items:center;gap:14px;background:white;border-radius:18px;padding:12px;text-align:left;width:100%}
+.rm.own-card canvas,.rm.own-card .ph{flex:none;width:112px;border-radius:10px}
+.own-card .own-words{display:grid;gap:3px;min-width:0}
+.own-card .own-words b{font:600 16px/1.3 var(--font);color:var(--ink)}
+.rm.own-card .own-words span,.rm.own-card[aria-current="true"] .own-words span{font:400 14px/1.35 var(--font);color:var(--soft);white-space:normal}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.cats .chip{padding:0 10px;min-width:0}
+.shelf-head{min-height:24px}
+.shelf-count{font:500 15px/1.3 var(--font);color:var(--soft)}
+@media (pointer:coarse){.stage .dot{width:60px;height:60px;margin:-30px 0 0 -30px}.stage .dot::after{width:28px;height:28px}}   /* the measuring dots: easy to see and to grab with a finger */
+/* blind testers round 2: a short grey line under the size buttons; on a phone the rooms come before Your painting */
+.ctl-note{font-size:14px;line-height:1.4;color:var(--soft);text-wrap:pretty}
+@media (max-width:980px){.side .mine{order:2}}
+#line:empty{display:none}   /* the line under the room only shows when there is something to say */
+/* the label on the painting's top edge that says it can be moved, until it is first moved; no blur */
+.room-pic .movehint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:rgba(11,11,15,.8);box-shadow:0 0 0 1px rgba(255,255,255,.28);color:#fff;font:600 15px/1 var(--font);white-space:nowrap;cursor:grab;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;z-index:2}
+.room-pic .movehint svg{width:18px;height:18px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.room-pic .movehint[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.room-pic .movehint.pulse{animation:ovhint 1.4s ease-in-out .3s 2}}
+@keyframes ovhint{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.09)}}
+@media (max-width:600px){.room-pic .movehint{font-size:13px;padding:7px 11px 7px 9px;gap:5px}.room-pic .movehint svg{width:15px;height:15px}}
+.room-pic .dot{z-index:3}   /* the corner dots stay above the label, so every corner can be pulled */
+/* True color on the size screen: while On View asks for something white, the painting is the thing to tap */
+.paint-panel.picking canvas{cursor:crosshair}
+.tone-msg .textbtn{display:inline}
+/* the frame (23 Dec 2026): one plain question under the room; the tray works like the rooms: the kinds as buttons, small pictures to tap, a fine black ring round the chosen one */
+.frame-ask{display:flex}
+.frame-ask .chip .new{font:600 11px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:#9F1D35;margin-left:2px}
+.tray{background:white;border-radius:20px;padding:18px 18px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.tray-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tray-head h2{font:600 19px/1.3 var(--font);letter-spacing:-.01em}
+.tray-head .chip{min-width:88px}
+.fkinds{display:flex;flex-wrap:wrap;gap:8px}
+.fkinds .chip{flex:1 1 auto;padding:0 14px}
+#fsay{margin-top:-6px}
+.frame-box{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 10px;align-items:start}
+.fr{display:grid;gap:7px;text-align:left;min-width:0;align-content:start}
+.fr canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:12px;background:#E6E3DD}
+.fr span{font:500 14px/1.25 var(--font);color:var(--soft);text-wrap:balance}
+.fr[aria-current="true"] canvas{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.fr[aria-current="true"] span{color:var(--ink);font-weight:600}
+.fr:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+.fwide{display:grid;gap:8px}.fwidths{display:flex;gap:8px}.fwidths .chip{flex:1 1 0;min-width:0;padding:0 6px;white-space:nowrap}
+.stage-col.framing .msg:empty{display:none}
+.stage-col.framing .movehint{display:none}   /* while a frame is picked nothing lies over the painting */
+.busy .tray .chip,.busy .fr,.busy #framectl .chip{opacity:.45;pointer-events:none}
+@media (min-width:601px) and (max-width:980px){.frame-box{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:600px){.tray{padding:14px 14px 16px;gap:13px;border-radius:16px}.fkinds .chip{flex:1 1 30%;padding:0 8px}.frame-box{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+ #framectl .frame-ask .chip{width:100%}}
+@media (max-width:980px){.stage-col.framing .room-pic{position:sticky;top:var(--hdr,88px);z-index:5;box-shadow:0 0 0 12px var(--bg)}}   /* on a phone the room stays in view while the frames are scrolled */
+@media (min-width:981px){.side .frame-box{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.side .fkinds .chip{flex:1 1 30%;padding:0 8px}.rooms[hidden]{display:none}}   /* on a computer the tray stands beside the room, where the rooms are picked, and the room keeps its size */
+
+
+/* ================= Collected's own parts =================
+   Everything above this line is the shared look, taken as it stands from On View's style file (to be trimmed to the
+   parts Collected uses before the app goes live). Below: what a collection needs, in the same colors, corners and sizes. */
+
+/* the row of tabs under the logo, as in Paid: equal pills, the open one black */
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 44px}
+.nav button{min-height:40px;border-radius:999px;background:var(--grey);font:600 15px/1 var(--font);white-space:nowrap;padding:0 8px}
+.nav button[aria-current]{background:var(--ink);color:#fff}
+
+/* the collection */
+.headline{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.headline .count{font-size:19px;color:var(--soft)}
+.note{margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.house{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+.chips+.house{margin-top:26px}
+.house-head{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+.house-head h2{font:700 26px/1.15 var(--font);letter-spacing:-.02em}
+.house-head span{font-size:15px;color:var(--mute)}
+.rooms{display:flex;flex-wrap:wrap;gap:34px 20px}
+.room{display:grid;gap:12px;align-content:start;max-width:100%}
+.room .tiles{display:flex;flex-wrap:wrap;gap:20px}
+.fold{display:none}
+.tile{width:200px;display:grid;gap:3px;text-align:left;align-content:start}
+.tile .ph{aspect-ratio:1/1;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.tile .ph img{max-width:74%;max-height:74%;display:block;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.tile b{font:600 17px/1.25 var(--font);letter-spacing:-.01em;overflow-wrap:anywhere}
+.tile .by{font-size:15px;line-height:1.3;color:var(--soft);overflow-wrap:anywhere}
+.empty{max-width:560px;padding-top:34px}
+.empty .start-act{margin-top:28px}
+
+/* one work */
+.back{margin:-18px 0 22px}
+.paint-panel img.wall{max-height:460px;border-radius:12px;box-shadow:none}
+.paint-panel.on-wall{padding:24px}
+.facts h1{font:700 28px/1.15 var(--font);letter-spacing:-.02em;overflow-wrap:anywhere}
+.facts .artist{font-size:19px;color:var(--soft);margin-top:6px}
+.facts dl{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px 16px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.facts dt{font:500 15px/1.5 var(--font);color:var(--soft)}
+.facts dd{font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.facts dd span{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.papers .label{margin-bottom:12px}
+.papers .row{display:flex;flex-wrap:wrap;gap:14px}
+.papers figure{display:grid;gap:7px;justify-items:center;min-width:64px;max-width:92px}
+.papers figcaption{font-size:13px;line-height:1.2;color:var(--soft);text-align:center}
+.papers .thumb{box-shadow:inset 0 0 0 1px var(--line)}
+.papers .thumb img{object-position:top}
+.papers .thumb.pdf{font:600 13px/1 var(--font);color:var(--soft)}
+.quiet{text-align:center;font-size:15px;color:var(--soft)}
+.quiet .textbtn{font-weight:500;color:var(--soft)}
+
+/* add a work */
+.add-title{margin-bottom:26px}
+.drop .pair{align-items:start}
+.drop .pair figcaption{text-align:center}
+.drop .small{text-align:center;text-wrap:balance}
+.drop.first{max-width:560px;justify-items:center;text-align:center;padding:44px 28px}
+.drop.first .btn{max-width:340px}
+.drop.busy{min-height:260px;align-content:center;justify-items:center}
+.side .fields .label{margin-top:6px}
+.side .fields .label:first-child{margin-top:0}
+select.field{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%230B0B0F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.where{display:grid;gap:10px}
+.where .chips{margin-top:0}
+.more{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:500 17px/1.3 var(--font);text-align:left}
+.more small{display:block;font:400 15px/1.3 var(--font);color:var(--soft)}
+.more svg,.fold svg{flex:none;width:16px;height:10px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more[aria-expanded="true"] svg,.fold[aria-expanded="true"] svg{transform:rotate(180deg)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tools.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* fixing the corners: the photo as taken, the outline, four dots */
+.stage img.photo{display:block;max-width:100%;max-height:62vh;border-radius:4px}
+.stage polygon{fill:none;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.7))}
+
+/* small sheets: a name to type, a question to answer */
+.sheet.small{height:auto;max-height:88vh;max-height:88dvh;padding-top:22px;display:grid;gap:16px}
+.sheet.small .chips{margin-top:0}
+.sheet.small .save{margin-top:4px}
+.sheet-head .round{flex:none}
+
+/* save a backup */
+.backup{max-width:560px}
+.backup .card{margin-top:26px}
+.backup .card dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+.backup .card dt{font:500 15px/1.5 var(--font);color:var(--soft)}
+.backup .card dd{font:600 17px/1.35 var(--font);text-align:right}
+.backup .start-act{max-width:none;margin-top:22px}
+.backup .msg{margin-top:16px}
+
+@media (max-width:980px){
+  /* phones and tablets: a room is a fold, one open at a time, so the page never gets long */
+  .rooms{display:grid;gap:0}
+  .room{gap:0;border-top:1px solid var(--line)}
+  .room:last-child{border-bottom:1px solid var(--line)}
+  .room .label{display:none}
+  .fold{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 0;text-align:left}
+  .fold-name{flex:1;min-width:0;font:600 17px/1.3 var(--font);letter-spacing:-.01em}
+  .fold-name small{display:block;font:400 15px/1.3 var(--font);color:var(--soft);letter-spacing:0}
+  .minis{display:flex;gap:6px}
+  .minis img{width:40px;height:40px;border-radius:9px;object-fit:cover;background:#fff;display:block}
+  .fold[aria-expanded="true"] .minis{display:none}
+  .room .tiles{display:none}
+  .room[data-open] .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:6px 0 24px}
+  .tile{width:auto}
+}
+@media (max-width:600px){
+  .nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 28px}
+  .nav button{font-size:14px;padding:0 4px}
+  .headline .count{font-size:17px}
+  .chips{margin-top:20px}
+  .house{margin-top:30px;padding-top:26px}
+  .chips+.house{margin-top:20px}
+  .house-head{margin-bottom:14px}
+  .house-head h2{font-size:22px}
+  .room[data-open] .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  .tile .ph{border-radius:18px}
+  .back{margin:-8px 0 16px}
+  .paint-panel{padding:22px;min-height:300px}
+  .paint-panel.on-wall{padding:14px}
+  .paint-panel img.wall{max-height:420px}
+  .facts h1{font-size:24px}
+  .facts dl{grid-template-columns:104px minmax(0,1fr)}
+  .add-title{margin-bottom:18px}
+  .drop.first{padding:34px 20px}
+}
+
+/* the line that shows the app is working. The part that moves is moved by the script */
+.busybar{display:block;width:160px;max-width:100%;height:3px;border-radius:2px;background:var(--line);overflow:hidden;justify-self:center;margin:0 auto}
+.busybar i{display:block;width:40%;height:100%;border-radius:2px;background:var(--ink)}
+
+/* the same collection open in two windows: one calm line under the header */
+.twin{max-width:1160px;margin:0 auto;padding:0 40px}
+.twin p{font-size:15px;line-height:1.45;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-wrap:pretty}
+
+/* under the house chips: the quiet way to houses and rooms */
+.manage{margin-top:14px;font-size:15px}
+.manage .textbtn{font-weight:500;color:var(--soft)}
+.empty .manage{margin-top:22px}
+.manage+.house{margin-top:22px}
+
+/* search */
+.search{margin-top:22px;max-width:420px;display:block}
+.search::placeholder{color:#6E6E73;text-overflow:ellipsis}
+.found{font-size:15px;color:var(--soft);margin:22px 0 14px}
+#results .tiles{display:flex;flex-wrap:wrap;gap:20px}
+
+/* a work that left is kept, with a small quiet mark */
+.mark{justify-self:start;width:max-content;font:500 13px/1 var(--font);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.tile .mark{margin-top:5px}
+.facts .mark{margin-bottom:12px}
+.left{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.left .fold{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 0;text-align:left}
+.left .fold svg,.extra-fold svg{flex:none;width:16px;height:10px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.left .fold-name{flex:1;font:600 17px/1.3 var(--font)}
+.left .fold-name small{display:block;font:400 15px/1.3 var(--font);color:var(--soft)}
+.left .tiles{display:flex;flex-wrap:wrap;gap:20px;padding:6px 0 24px}
+
+/* houses and rooms */
+.manage-page{max-width:560px}
+.manage-page .chips{margin-top:26px}
+.places{margin-top:22px;display:grid}
+.places .rooms-label{margin-top:22px}
+.place{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 0;text-align:left;border-bottom:1px solid var(--line)}
+.place span{flex:1;min-width:0}
+.place b{display:block;font:600 17px/1.3 var(--font);overflow-wrap:anywhere}
+.place small{display:block;font:400 15px/1.3 var(--font);color:var(--soft)}
+.place.big-place b{font-size:22px}
+.place .next{flex:none;width:10px;height:16px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.add-place{margin-top:18px}
+.manage-page>.add-place .chip{min-width:160px}
+.places .add-place .chip{min-width:160px}
+
+/* more facts, in four parts of which one shows at a time */
+.seg.parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row-even{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+textarea.field{height:auto;min-height:88px;padding:12px 14px;font:400 17px/1.35 var(--font);color:var(--ink);resize:vertical}
+.fields{align-content:start}
+
+/* one work: the further facts */
+.facts dl .long{grid-column:1/-1}
+.facts dt.long{margin-bottom:-8px}
+.facts dd.long{white-space:pre-line}
+.facts dl.extra{margin-top:12px;padding-top:0;border-top:0}
+.extra-fold{display:none}
+
+/* a paper, opened large */
+.sheet.paperview{max-width:860px;max-height:94vh;max-height:94dvh}
+.paper-pic{display:flex;justify-content:center;background:var(--grey);border-radius:16px;padding:14px;min-width:0}
+.paper-pic img{display:block;max-width:100%;max-height:66vh;max-height:66dvh;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+a.btn{text-decoration:none}
+
+/* fixing the corners: the dots are easy to take with a finger */
+.stage .loupe{line-height:0}
+.stage img.photo{-webkit-user-drag:none;-webkit-touch-callout:none}
+
+@media (max-width:980px){
+  #results .tiles,.left .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .extra-fold{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin-top:16px;border-top:1px solid var(--line);text-align:left;padding-top:6px}
+  .extra-fold .fold-name{font:600 15px/1.3 var(--font)}
+  .facts dl.extra{display:none}
+  .facts dl.extra.shown{display:grid}
+}
+@media (max-width:600px){
+  .twin{padding:0 20px}
+  #results .tiles,.left .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  .left{margin-top:30px}
+}
+
+/* one work: Change, Move and One-page sheet, three of one size */
+.save.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.save.three .btn{padding:0 6px;line-height:1.2}
+
+/* on paper: the choices on the left, the pages as they will print on the right. On a phone one under the other */
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr));width:calc((100% - 40px) / 2.55);margin-bottom:26px}
+.seg.three button{padding:0 2px}
+.ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:40px;align-items:start}
+.ins-side,.ins-prev{min-width:0}
+.ins-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.ins-side .which{display:grid;gap:10px}
+.pick3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+.pick3 .chip{padding:6px 6px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-align:center}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:500 17px/1.3 var(--font);text-align:left}
+.swrow small{display:block;font:400 15px/1.3 var(--font);color:var(--soft)}
+.totals dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;min-height:88px;align-content:start}
+.totals dt{font:500 15px/1.5 var(--font);color:var(--soft)}
+.totals dd{font:600 17px/1.35 var(--font);text-align:right}
+.totals dd span{display:block}
+.version{display:grid;gap:10px}
+.picks{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:64px;gap:6px;max-height:274px;scroll-snap-type:y mandatory;overflow:auto;overscroll-behavior:contain;align-content:start;position:relative}
+.pick-row{display:flex;align-items:center;gap:12px;width:100%;height:64px;scroll-snap-align:start;padding:8px 12px 8px 8px;border-radius:14px;background:#fff;text-align:left}
+.pick-row[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--ink)}
+.pick-row img{flex:none;width:48px;height:48px;object-fit:contain;background:var(--bg);border-radius:8px}
+.pick-row span{min-width:0}
+.pick-row b{display:block;font:600 15px/1.3 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-row small{display:block;font:400 15px/1.3 var(--font);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.picks .found{margin:8px 0}
+.pick-count{font-size:15px;color:var(--soft)}
+#printline:empty{display:none}
+.prev-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.prev-head h2{font:700 26px/1.15 var(--font);letter-spacing:-.02em}
+.prev-head .seg{flex:none;width:200px}
+.prev-head .seg button{white-space:nowrap}
+.prev-panel{background:var(--grey);border-radius:28px;padding:28px;display:flex;justify-content:center;align-items:center;min-height:320px}
+.prev-panel canvas{display:block;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.14)}
+.making{display:grid;gap:14px;justify-items:center;text-align:center}
+.pageof{font-size:15px;color:var(--soft);text-align:center;margin:16px 0 12px}
+.printframe{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
+@media (max-width:980px){
+  .seg.three{width:100%}
+  .ins{grid-template-columns:minmax(0,1fr);gap:30px}
+}
+@media (max-width:600px){
+  .prev-panel{padding:14px;border-radius:22px}
+  .prev-head h2{font-size:22px}
+  .pick3{gap:6px}
+  .pick3 .chip{font-size:14px;padding:6px 4px}
+}
+@media (max-width:389px){ .seg.three button{font-size:14px} }
+
+.sheet.small .msg:empty{display:none}
+
+/* help: a sheet of one height, so it does not jump while someone searches */
+.sheet.help{padding-top:22px}
+.sheet.help .sheet-head{margin-bottom:12px}
+.sheet.help #helpq{background:var(--grey);margin-bottom:22px}
+.sheet.help section+section{margin-top:28px}
+.sheet.help section h3{margin:0 0 10px}
+.sheet.help .ans .btn{margin-top:4px}
+/* the little cross that empties the search box is grey like the rest, not the system blue */
+.sheet.help #helpq::-webkit-search-cancel-button,#search::-webkit-search-cancel-button,#pp-q::-webkit-search-cancel-button{filter:grayscale(1)}
+/* the line under a sum that could not be read, and the two quiet ways out of an unfinished work */
+.msg.amount{margin:0}
+.msg.amount:empty{display:none}
+.quiet.foot{margin-top:64px}                                  /* throwing away stands well apart from putting aside */
+/* narrow phones: no word left alone on a line, and no button that needs a second one */
+.sheet.help summary,.sheet.help .ans p,.sheet.help .ans li,.facts dd,.facts dd span,.papers figcaption,.swrow small{text-wrap:balance}
+.totals dt,.backup .card dt{white-space:nowrap}
+@media (max-width:389px){.sheet .save.two.long{grid-template-columns:minmax(0,1fr)}}
+/* the line about what just happened stands a little clear of the card under it */
+.add-title+.msg.note{margin-bottom:14px}
+/* chips of one group in even rows of one width. How many stand in a row is worked out from the names */
+.chips.rows,.pick3.rows{display:grid;grid-auto-rows:1fr;justify-content:start}
+.chips.rows .chip,.pick3.rows .chip{width:auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-align:center;padding-top:6px;padding-bottom:6px}
+.chips.rows .chip.measure,.pick3.rows .chip.measure{width:max-content;white-space:nowrap;font-weight:600}
+.pick3.rows .chip.measure{padding-left:10px;padding-right:10px}
+.chips.tight .chip,.pick3.tight .chip{padding-left:4px;padding-right:4px;font-size:14px}
+.pick3.tight .chip.measure{padding-left:4px;padding-right:4px}
+/* a file that was just saved: its name may be long */
+.msg.saved{overflow-wrap:anywhere;margin:0}
+#savedline:empty{display:none}
+.totals-note{margin-top:-10px;text-wrap:balance}
+/* where the card holds its own button, the one under it is exactly as wide */
+.ci-first.other .ci-look{padding:0 18px}
+.sheet .save.two.long .btn{padding:0 8px}              /* so that each name stays on one line */
+.where .manage{margin-bottom:12px}                             /* so a finger on the link does not land on the box under it */
+/* a line that says something was saved is never left against the edge of the screen or under the header */
+.msg.saved,.backup .made,.backup .start-act{scroll-margin:96px 0 calc(16px + env(safe-area-inset-bottom))}
