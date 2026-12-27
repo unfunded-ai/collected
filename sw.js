@@ -3,7 +3,7 @@
    TWO RULES: a file that is added to the app is added to the list below, and the number in "revision" goes up with
    every change to any file of the app, so that installed copies fetch the new files. */
 'use strict';
-const revision = 'collected-7';
+const revision = 'collected-8';
 const scope = self.registration.scope;
 const url = path => new URL(path, scope).href;
 const launch = url('Collected.html');

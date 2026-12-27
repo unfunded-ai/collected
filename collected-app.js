@@ -1095,6 +1095,24 @@ const fourAnswers = () => [
   [T('How do I keep it safe?'), T('Press Save a backup, then Save a backup file. Copy that file somewhere that is not this device. Opening the file on a new phone or a computer brings the whole collection back.')]
 ];
 const credit = () => `<p class="credit">${T('Made by {1}', '<a href="https://unfunded.ai/' + (WORDS ? 'es/' : '') + '" target="_blank" rel="noopener">unfunded.ai</a>')}</p>`;
+/* The credit link in the app on an iPhone or iPad Home Screen. There the phone shows an outside link in a sheet over the app.
+   This hands the link to Safari instead, so the app stays as it was. Everywhere else the link opens a new tab by itself.
+   iOS 17.4 and later know the address x-safari-https. If Safari did not come up, the next tap opens the link the old way. */
+let creditOldWay = false;
+document.addEventListener('click', e => {
+  const a = e.target.closest ? e.target.closest('.credit a') : null;
+  if (!a || creditOldWay || navigator.standalone !== true || typeof Promise.withResolvers !== 'function') return;
+  e.preventDefault();
+  let left = false;
+  const gone = () => { left = true; };
+  const signs = [[document, 'visibilitychange'], [window, 'pagehide'], [window, 'blur']];
+  signs.forEach(([on, what]) => on.addEventListener(what, gone));
+  setTimeout(() => {
+    signs.forEach(([on, what]) => on.removeEventListener(what, gone));
+    if (!left && !document.hidden) creditOldWay = true;
+  }, 1500);
+  location.href = 'x-safari-' + a.href;
+}, true);
 /* The answers are in collected-help.js. Without that file the four short ones above are shown. */
 const helpAnswers = () => { const all = window.COLLECTED_HELP; return all ? all[LANG] || all.en : null; };
 const canPutOnDevice = () => !!window.CInstall && (CInstall.inTab() || CInstall.canInstall());
