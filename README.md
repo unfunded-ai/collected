@@ -17,7 +17,7 @@ Your record never leaves your device. No account, nothing sent anywhere.
 ## What it does
 
 - **It starts with a photo.** Only the photo is needed. Every other line can wait, or stay empty.
-- **Both pictures.** The work, found and straightened, and the work on your wall.
+- **Both pictures.** The work, straightened and isolated, and the work on your wall.
 - **Everything about a work.** Its size, its room, whom you bought it from, what you paid and what you have since been told it is worth. Receipts, certificates and appraisals are kept with it.
 - **More than one house.** See what hangs where, house by house and room by room.
 - **The insurance list.** One house or all of them. Each work with its picture, its photo on the wall if you wish, its facts, what you paid and the value you entered, with a total for each currency.
