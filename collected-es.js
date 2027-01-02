@@ -170,6 +170,7 @@ window.COLLECTED_ES = {
 ' Put it on your Home\u00a0Screen': ' Ponlo en tu pantalla de\u00a0inicio', ' Put it there': ' Ponlo ahí',
 ' to keep your record safe. <button type="button" class="textbtn" data-ci="how">Show me how</button>': ' para que tu registro esté a salvo. <button type="button" class="textbtn" data-ci="how">Muéstrame cómo</button>',
 'Copied. Now open Safari and paste it at the top.': 'Copiada. Ahora abre Safari y pégala arriba.',
+'Your works were copied to the new Collected. Add new ones there.': 'Tus obras se copiaron al nuevo Collected. Agrega ahí las nuevas.', 'Open the new Collected': 'Abrir el nuevo Collected',
 'A backup file was made: {1} ({2}). Look in Downloads or Files.': 'Se hizo un archivo de copia de seguridad: {1} ({2}). Búscalo en Descargas o Archivos.',
 'One last step, so you know it is really there: tap Check the saved file and choose that file. Then it counts as your backup.': 'Un último paso, para que sepas que de verdad está ahí: toca Revisar el archivo y elige ese archivo. Así queda como tu copia de seguridad.',
 'House and Living room are only a start. Change them to your own names.': 'Casa y Sala son solo para empezar. Cámbialos por tus propios nombres.',

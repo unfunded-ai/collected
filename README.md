@@ -29,7 +29,7 @@ Your record never leaves your device. No account, nothing sent anywhere.
 
 ## Use it
 
-At [unfunded.ai/collected](https://unfunded.ai/collected/). On a phone, put it on your Home Screen and it works without internet.
+Press **Get Collected** at [unfunded.ai/collected](https://unfunded.ai/collected/). It installs on a phone, a tablet or a computer, with its own icon, and works without internet.
 
 Or from this folder: download it (green **Code** button, then **Download ZIP**) and unzip it. Collected needs a web address to keep its record and to work offline, so run `python3 -m http.server` in the folder and open `http://localhost:8000/Collected.html`.
 

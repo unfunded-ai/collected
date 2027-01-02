@@ -35,6 +35,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 /* ---------- the first screen and the line ---------- */
 const box = document.getElementById('cinstall');
+
+/* ---------- the original, after its works were copied to Collected's own address (www/collected/install) ----------
+   The two keep separate records from then on, so the original says where new works belong, also when it is opened from its icon. */
+let moved = false;
+try { moved = location.origin === 'https://unfunded.ai' && localStorage.getItem('collected.copied') === '1'; } catch (e) { /* no note */ }
+if (box && moved && !IOS) {
+  const say = () => {
+    box.innerHTML = '<p class="ci-line" role="status">' + T('Your works were copied to the new Collected. Add new ones there.')
+      + ' <a class="textbtn" href="https://collected.unfunded.ai/collected/Collected" target="_blank" rel="noopener">' + T('Open the new Collected') + '</a></p>';
+    box.hidden = false;
+  };
+  say();
+  addEventListener('collectedlang', say);
+  return;
+}
 if (!box || standalone() || !(IOS || MAC_SAFARI)) return;
 
 // Which browser on the iPhone or iPad. Browsers inside other apps and the lesser known ones are "other".
